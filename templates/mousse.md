@@ -1,10 +1,26 @@
-# Mousse template (Cookidoo MyRecipes format)
+# Mousse template (Cookidoo MyRecipes format) — v0.2.0
 
-Use this template when authoring mousses, parfaits, bavarois, and other light cold desserts that combine a whipped aerator (cream and/or eggs) with a flavor base. It assumes Thermomix TM7 + Mariposa and follows Vorwerk's official step style: verb-led imperatives, machine settings inline in bold, quantities only in the ingredient panel, tips separated from steps.
+Use this template when authoring mousses, parfaits, bavarois, and other light cold desserts that combine a whipped aerator (cream and/or eggs) with a flavor base. Assumes Thermomix TM7 + Mariposa. Follows Vorwerk's official step style: verb-led imperatives, machine settings inline in bold, quantities only in the ingredient panel, tips separated from steps.
 
-If the recipe is a baked dessert, custard cooked above 100°C, or a churned ice cream, use a different template — this one is optimized for cold-set whipped desserts.
+If the recipe is a baked dessert, a custard cooked above 100°C, or a churned ice cream, use a different template — this one is optimized for cold-set whipped desserts.
 
 The canonical reference recipe is `/Users/teddyfay/Desktop/Teddy Vault/991- outputs/2026.05.30.mousse-dulce-de-leche-pate-a-bombe.md`. Read that first if anything below feels ambiguous.
+
+---
+
+## CRITICAL — read this before producing output
+
+**Each step in this template is THREE separate UI actions inside Cookidoo MyRecipes.** Do NOT paste a step's markdown block into one field. That was the v0.1.0 failure mode: the user pasted entire blocks into "Describe step", the asterisks rendered as bold text inline, the "Vincular ingredientes:" and "Manual:" labels showed up as literal text, no settings chip appeared in guided cooking, and no ingredients were linked.
+
+For every step, the user performs these three actions in order:
+
+- 🅰 **TYPE** plain prose into the "Describe step" text field
+- 🅱 **TAP the fan icon** (windmill-shaped) → Manual tab → enter Time / Temperature / Speed → green check
+- 🅲 **TAP the scale icon** (dumbbell-shaped) → Linked tab → check the ingredients used in this step → green check
+
+Then tap the green check at the bottom of the step to confirm. Tap "+" to add the next step.
+
+If a step has no Thermomix action, 🅱 says SKIP. If a step uses no ingredients from the panel, 🅲 says SKIP. Never paste the prose plus the labels plus the settings as one block — they are separate fields in Cookidoo.
 
 ---
 
@@ -14,8 +30,27 @@ The canonical reference recipe is `/Users/teddyfay/Desktop/Teddy Vault/991- outp
 2. Fill in every `[bracketed placeholder]` with recipe-specific content.
 3. Adjust the step count based on the variant — basic mousses skip the syrup step, gelatin mousses add a bloom step, italian-meringue mousses split the whites into a separate whip.
 4. Keep the Thermomix settings as defaults (Vel 3.5 / 1 min for cream, Vel 4 / 3 min for eggs). Only deviate if the recipe explicitly requires it and you can justify why.
-5. Keep `Manual:` lines in each step — those map 1:1 to the TM7 MyRecipes Manual dropdown (Time / Temperature / Speed). They tell the user exactly what to punch in.
+5. The 🅱 fan-icon line maps 1:1 to the TM7 MyRecipes Manual dropdown (Time / Temperature / Speed). Those values are what the user punches in.
 6. Quantities live in the ingredient list. Step text references ingredients by name only ("la crema", "el dulce de leche", "las yemas"). Never write "Agregar 300 g de X" in a step.
+
+---
+
+## Top-of-recipe entry checklist
+
+Tell the user to enter fields in Cookidoo in this exact order. Minimizes re-edits.
+
+1. **Title** — Mousse de [flavor]
+2. **Description** — the short aspirational 1-2 sentence one
+3. **Preparation time** — active time only
+4. **Total time** — active + chill
+5. **Portions** — usually 6
+6. **Difficulty** — Fácil / Media / Difícil (most pâte à bombe mousses are Media)
+7. **Devices & Accessories** — add Mariposa via Edit if it's not already on the TM7 default
+8. **Useful Items** — bols, espátula, film, copas, plus cacerolita and termómetro for syrup variants
+9. **Ingredients** — each row entered separately, prep notes after "/"
+10. **Preparation steps** — each step is 3 actions (see below)
+11. **Tips** — each tip a SEPARATE entry. Tap "+" between each one. Do NOT paste a paragraph with `-` characters.
+12. **Save**
 
 ---
 
@@ -48,7 +83,7 @@ Always for mousses:
 
 ## Useful Items
 
-Standard set for any mousse — keep all of these in unless the variant truly doesn't need one:
+Standard set for any mousse:
 - Bol grande (para combinar la mousse final)
 - Bol mediano (para ablandar la base de sabor)
 - Espátula de silicona
@@ -95,99 +130,165 @@ Adjust the list based on the variant:
 
 ## Preparación
 
-The standard mousse arc is 9-10 steps. Adjust based on variant (notes on each step below).
+The standard pâte à bombe mousse arc is 9-10 steps. Each step is THREE Cookidoo UI actions. Adjust the count based on variant (notes below).
 
 ---
 
-**Step 1.** Coloque la mariposa, la crema y la vainilla en el vaso, bata **1 min/vel 3.5** hasta picos suaves. Transfiera a un bol y refrigere. Retire la mariposa, lave y seque el vaso.
-- *Vincular ingredientes:* crema de leche, extracto de vainilla
-- *Manual:* 1:00 / OFF / Vel 3.5
+### Step 1 — Batir la crema
 
-> English version: Place the butterfly, cream, and vanilla in the bowl, whip **1 min/speed 3.5** until soft peaks. Transfer to a bowl and refrigerate. Remove the butterfly, wash and dry the bowl.
+🅰 **TYPE** this into "Describe step":
+> Coloque la mariposa, la crema y la vainilla en el vaso, bata **1 min/vel 3.5** hasta picos suaves. Transfiera a un bol y refrigere. Retire la mariposa, lave y seque el vaso.
+
+🅱 **TAP the fan icon** → Manual tab → Time: **1** min **0** sec / Temperature: **OFF** / Speed: **3.5** → green check
+
+🅲 **TAP the scale icon** → Linked tab → check **crema de leche** + **extracto de vainilla** → green check
+
+✅ Confirm step. Tap "+" to continue.
+
+> English version of 🅰 prose: Place the butterfly, cream, and vanilla in the bowl, whip **1 min/speed 3.5** until soft peaks. Transfer to a bowl and refrigerate. Remove the butterfly, wash and dry the bowl.
 >
-> Coaching note for tips section: tell the user to watch through the lid and stop the moment soft peaks form — at Vel 3.5 / 1 min, 300 g of cream is usually right around the minute mark, but it can come earlier. Vel 4 / 2 min over-whips to grainy. This calibration is from the user's own TM7.
+> Coaching note for Tips section (NOT the step): tell the user to watch through the lid and stop the moment soft peaks form. At Vel 3.5 / 1 min, 300 g of cream usually finishes right around the minute mark but can come earlier. Vel 4 / 2 min over-whips to grainy. Calibration is from the user's own TM7.
 
 ---
 
-**Step 2.** En una cacerolita aparte, hierva el azúcar y el agua hasta alcanzar **118 °C** (punto de bola blanda). Retire del fuego y mantenga tibio.
-- *Vincular ingredientes:* azúcar, agua
-- *Manual:* ninguno
+### Step 2 — Almíbar a 118°C (fuera del Thermomix)
 
-> English version: In a small saucepan off the Thermomix, boil the sugar and water until **118 °C** (soft-ball stage). Remove from heat and keep warm.
+🅰 **TYPE** this into "Describe step":
+> En una cacerolita aparte, hierva el azúcar y el agua hasta alcanzar **118 °C** (punto de bola blanda). Retire del fuego y mantenga tibio.
+
+🅱 SKIP (no Thermomix action — el almíbar se hace en la hornalla)
+
+🅲 **TAP the scale icon** → Linked tab → check **azúcar** + **agua** → green check
+
+✅ Confirm step. Tap "+" to continue.
+
+> English version of 🅰: In a small saucepan off the Thermomix, boil the sugar and water until **118 °C** (soft-ball stage). Remove from heat and keep warm.
 >
 > Why off-Thermomix: TM7 MyRecipes Manual dropdown only allows OFF or 100°C–220°C. Sugar syrup needs precise low-temp tracking via thermometer — the saucepan is more reliable. Skip this step entirely for no-egg variants, gelatin variants, or basic whipped-cream mousses.
 
 ---
 
-**Step 3.** Coloque la mariposa, las yemas, los huevos y la sal en el vaso, bata **3 min/vel 4** hasta pálido y espumoso.
-- *Vincular ingredientes:* yemas de huevo, huevos, sal
-- *Manual:* 3:00 / OFF / Vel 4
+### Step 3 — Batir los huevos
 
-> English version: Place the butterfly, yolks, eggs, and salt in the bowl, whip **3 min/speed 4** until pale and foamy.
+🅰 **TYPE** this into "Describe step":
+> Coloque la mariposa, las yemas, los huevos y la sal en el vaso, bata **3 min/vel 4** hasta pálido y espumoso.
+
+🅱 **TAP the fan icon** → Manual tab → Time: **3** min **0** sec / Temperature: **OFF** / Speed: **4** → green check
+
+🅲 **TAP the scale icon** → Linked tab → check **yemas de huevo** + **huevos** + **sal** → green check
+
+✅ Confirm step. Tap "+" to continue.
+
+> English version of 🅰: Place the butterfly, yolks, eggs, and salt in the bowl, whip **3 min/speed 4** until pale and foamy.
 >
-> For italian-meringue variants: substitute "las claras y la sal" and use the whites here instead of whole eggs + yolks. Whip until soft peaks first, then move to Step 4.
+> For italian-meringue variants: swap to "las claras y la sal" — use whites only here instead of whole eggs + yolks. Whip to soft peaks first, then move to Step 4.
 
 ---
 
-**Step 4.** Sin detener el motor, retire el cubilete y vierta el almíbar caliente en hilo fino por el orificio de la tapa. Continúe batiendo **6 min/vel 4** hasta cinta. Transfiera a un bol grande. Retire la mariposa.
-- *Vincular ingredientes:* ninguno
-- *Manual:* 6:00 / OFF / Vel 4
+### Step 4 — Pâte à bombe (verter almíbar en hilo)
 
-> (Translate to English following the pattern of Steps 1-3.)
+🅰 **TYPE** this into "Describe step":
+> Sin detener el motor, retire el cubilete y vierta el almíbar caliente en hilo fino por el orificio de la tapa. Continúe batiendo **6 min/vel 4** hasta cinta. Transfiera a un bol grande. Retire la mariposa.
 
----
+🅱 **TAP the fan icon** → Manual tab → Time: **6** min **0** sec / Temperature: **OFF** / Speed: **4** → green check
 
-**Step 5.** Ablande [la base de sabor — e.g., el dulce de leche, el chocolate fundido, el puré de frutas reducido] en un bol mediano con espátula. Incorpore ¼ del pâte à bombe con movimientos envolventes.
-- *Vincular ingredientes:* [flavor base]
-- *Manual:* ninguno
+🅲 SKIP (los ingredientes vinculados ya están en Step 2 y Step 3)
 
-> (Translate to English.)
->
-> The "¼ first, rest later" pattern is critical: tempering the dense flavor base with a small portion of light pâte à bombe brings their textures closer before the full combine. Skipping this gives you streaks and lumps.
+✅ Confirm step. Tap "+" to continue.
+
+> English version of 🅰: Without stopping the motor, remove the cup and pour the hot syrup in a thin stream through the lid hole. Continue whipping **6 min/speed 4** to ribbon stage. Transfer to a large bowl. Remove the butterfly.
 
 ---
 
-**Step 6.** Vuelque la mezcla [de base de sabor] en el bol grande con el resto del pâte à bombe. Integre con espátula con movimientos envolventes.
-- *Vincular ingredientes:* ninguno
-- *Manual:* ninguno
+### Step 5 — Ablandar la base de sabor y atemperar
+
+🅰 **TYPE** this into "Describe step":
+> Ablande [la base de sabor — e.g., el dulce de leche, el chocolate fundido, el puré de frutas reducido] en un bol mediano con espátula. Incorpore ¼ del pâte à bombe con movimientos envolventes.
+
+🅱 SKIP (mezcla manual con espátula)
+
+🅲 **TAP the scale icon** → Linked tab → check **[flavor base]** → green check
+
+✅ Confirm step. Tap "+" to continue.
+
+> The "¼ first, rest later" pattern is critical: tempering the dense flavor base with a small portion of light pâte à bombe brings their textures closer before the full combine. Skipping this gives streaks and lumps.
 
 ---
 
-**Step 7.** Incorpore la crema batida en 3 tandas, con movimientos envolventes, hasta homogeneizar.
-- *Vincular ingredientes:* ninguno
-- *Manual:* ninguno
+### Step 6 — Combinar base de sabor con el resto del pâte à bombe
+
+🅰 **TYPE** this into "Describe step":
+> Vuelque la mezcla de [base de sabor] en el bol grande con el resto del pâte à bombe. Integre con espátula con movimientos envolventes.
+
+🅱 SKIP
+
+🅲 SKIP (los ingredientes ya están vinculados en pasos anteriores)
+
+✅ Confirm step. Tap "+" to continue.
+
+---
+
+### Step 7 — Incorporar la crema en 3 tandas
+
+🅰 **TYPE** this into "Describe step":
+> Incorpore la crema batida en 3 tandas, con movimientos envolventes, hasta homogeneizar.
+
+🅱 SKIP
+
+🅲 SKIP
+
+✅ Confirm step. Tap "+" to continue.
 
 > 3 tandas (3 additions) is the standard fold pattern: first third deflates a bit to lighten, second and third preserve aeration. Don't combine in one shot — the cream collapses.
 
 ---
 
-**Step 8.** Reparta en [N] copas. Cubra con film en contacto.
-- *Vincular ingredientes:* ninguno
-- *Manual:* ninguno
+### Step 8 — Repartir en copas
+
+🅰 **TYPE** this into "Describe step":
+> Reparta en [N] copas. Cubra con film en contacto.
+
+🅱 SKIP
+
+🅲 SKIP
+
+✅ Confirm step. Tap "+" to continue.
 
 > "Film en contacto" = plastic wrap pressed directly onto the surface of the mousse, no air gap. Prevents skin formation in the fridge.
 
 ---
 
-**Step 9.** Refrigere mínimo **4 horas**, idealmente toda la noche.
-- *Vincular ingredientes:* ninguno
-- *Manual:* ninguno
+### Step 9 — Refrigerar
 
-> For semifreddo variants: replace with "Congele mínimo **6 horas**, idealmente toda la noche." Serve straight from the freezer; the eggs in the pâte à bombe prevent it from going rock-solid.
+🅰 **TYPE** this into "Describe step":
+> Refrigere mínimo **4 horas**, idealmente toda la noche.
+
+🅱 SKIP
+
+🅲 SKIP
+
+✅ Confirm step. Tap "+" to continue.
+
+> For semifreddo variants: replace 🅰 prose with "Congele mínimo **6 horas**, idealmente toda la noche." Serve straight from the freezer; the eggs in the pâte à bombe prevent it from going rock-solid.
 
 ---
 
-**Step 10.** Decore con [garnish] y [garnish]. Sirva.
-- *Vincular ingredientes:* [garnish 1], [garnish 2]
-- *Manual:* ninguno
+### Step 10 — Decorar y servir
 
-> (Translate to English.)
+🅰 **TYPE** this into "Describe step":
+> Decore con [garnish 1] y [garnish 2]. Sirva.
+
+🅱 SKIP
+
+🅲 **TAP the scale icon** → Linked tab → check **[garnish 1]** + **[garnish 2]** → green check
+
+✅ Confirm step. Done — tap Save at the top.
 
 ---
 
 ## Tips
 
-Coaching that doesn't belong inside a step goes here. Keep it practical — brand recommendations, substitutions, things to watch for, variations.
+Each bullet below goes into Cookidoo as a SEPARATE Tip entry. Tap "+" after each one to add a new tip. Do NOT paste this whole section as one paragraph with dashes — Cookidoo will render the dashes as literal text, not as a bulleted list.
 
 - **Sobre el almíbar (118 °C):** es el "punto de bola blanda". Una gota en agua fría forma una bolita blanda. Sin termómetro, cocinar 5 min a fuego medio tras el primer hervor.
 - **Timing del almíbar y los huevos:** mientras se cocina el almíbar, tenga la mariposa y los huevos listos en el vaso para volcarlo apenas esté a punto. Si pasan más de 1-2 min entre que el almíbar llega al punto y los huevos están batidos, el almíbar cristaliza. Si pasa, agregue un chorrito mínimo de agua caliente y revuelva suave.
@@ -198,7 +299,9 @@ Coaching that doesn't belong inside a step goes here. Keep it practical — bran
 
 ---
 
-# Variants — how to adapt this template
+# Variants — how to adapt the step blocks above
+
+Each variant below shows the changed step(s) in the new 3-action format. Steps not listed stay the same as the canonical pâte à bombe arc.
 
 ## Variant: With gelatin (sets firmer, can be unmolded)
 
@@ -206,19 +309,37 @@ Add to ingredient list:
 - 6 g de gelatina en láminas (o 7 g en polvo)
 - 30 g de leche o agua / para hidratar
 
-Insert a new step between Step 5 and Step 6:
+Insert this new step between Step 5 and Step 6:
 
-**Step 5b.** Hidrate la gelatina en agua fría 5 min. Caliente la leche en el microondas 15 segundos, disuelva la gelatina escurrida. Incorpore a la base de sabor antes de combinar con el pâte à bombe.
-- *Vincular ingredientes:* gelatina, leche o agua
-- *Manual:* ninguno
+### Step 5b — Hidratar y disolver gelatina
 
-Why microwave for warming: TM7 can't hit the 50-60°C needed to dissolve gelatin without going to full boil. 15 seconds in the microwave is faster and safer.
+🅰 **TYPE** this into "Describe step":
+> Hidrate la gelatina en agua fría 5 min. Caliente la leche en el microondas 15 segundos, disuelva la gelatina escurrida. Incorpore a la base de sabor antes de combinar con el pâte à bombe.
+
+🅱 SKIP (microondas y mezcla manual)
+
+🅲 **TAP the scale icon** → Linked tab → check **gelatina** + **leche o agua** → green check
+
+✅ Confirm step. Tap "+" to continue.
+
+> Why microwave for warming: TM7 can't hit the 50-60°C needed to dissolve gelatin without going to full boil. 15 seconds in the microwave is faster and safer.
 
 ---
 
 ## Variant: Italian meringue (whites only, no yolks)
 
-Replace Step 3 ingredients with egg whites only. Whip to soft peaks first (about 2 min/Vel 4), then stream syrup in Step 4. The pâte à bombe becomes italian meringue. Result is lighter, more marshmallow-like.
+Replace Step 3 ingredients with egg whites only. Whip to soft peaks first, then stream syrup in Step 4 — the pâte à bombe becomes italian meringue.
+
+### Step 3 (italian-meringue variant) — Batir las claras
+
+🅰 **TYPE** this into "Describe step":
+> Coloque la mariposa, las claras y la sal en el vaso, bata **2 min/vel 4** hasta picos suaves.
+
+🅱 **TAP the fan icon** → Manual tab → Time: **2** min **0** sec / Temperature: **OFF** / Speed: **4** → green check
+
+🅲 **TAP the scale icon** → Linked tab → check **claras de huevo** + **sal** → green check
+
+✅ Confirm step. Tap "+" to continue.
 
 Useful when:
 - The flavor base is already rich enough that yolks would push it over (cream cheese, white chocolate)
@@ -228,13 +349,18 @@ Useful when:
 
 ## Variant: No eggs (cream + condensed milk + flavor)
 
-Skip Steps 2, 3, 4 entirely. Replace with a single step:
+Skip Steps 2, 3, 4 entirely. Replace with a single combine step, then jump to Step 7 (fold cream). Total step count drops to 6-7.
 
-**Step 2 (no-egg variant).** Combine la leche condensada con [la base de sabor] en un bol mediano hasta homogeneizar.
-- *Vincular ingredientes:* leche condensada, [flavor base]
-- *Manual:* ninguno
+### Step 2 (no-egg variant) — Combinar leche condensada y base
 
-Then jump to Step 7 (fold cream into the combined base). Total step count drops to 6-7.
+🅰 **TYPE** this into "Describe step":
+> Combine la leche condensada con [la base de sabor] en un bol mediano hasta homogeneizar.
+
+🅱 SKIP
+
+🅲 **TAP the scale icon** → Linked tab → check **leche condensada** + **[flavor base]** → green check
+
+✅ Confirm step. Tap "+" to continue.
 
 Trade-off: less aeration, denser texture, closer to a chocolate ganache mousse than a French mousse. Good for beginner home cooks or when raw-egg concerns matter.
 
@@ -242,12 +368,31 @@ Trade-off: less aeration, denser texture, closer to a chocolate ganache mousse t
 
 ## Variant: Semifreddo (frozen)
 
-Same recipe as the pâte à bombe base. Two changes:
-- Step 8: portion into a loaf pan lined with film (or individual molds), not copas
-- Step 9: replace "Refrigere 4 horas" with "Congele 6 horas, idealmente toda la noche"
-- Optional Step 10: desmolde, corte en rebanadas, sirva con coulis de frutas
+Same recipe as the pâte à bombe base. Two changes to existing steps:
 
-The egg content keeps it scoopable straight from the freezer. Don't make this variant without eggs — without them it freezes solid.
+### Step 8 (semifreddo variant) — Llenar molde
+
+🅰 **TYPE** this into "Describe step":
+> Vuelque la mezcla en un molde de bizcocho forrado con film. Cubra con film en contacto.
+
+🅱 SKIP
+
+🅲 SKIP
+
+✅ Confirm step. Tap "+" to continue.
+
+### Step 9 (semifreddo variant) — Congelar
+
+🅰 **TYPE** this into "Describe step":
+> Congele mínimo **6 horas**, idealmente toda la noche.
+
+🅱 SKIP
+
+🅲 SKIP
+
+✅ Confirm step. Tap "+" to continue.
+
+Optional Step 10: desmolde, corte en rebanadas, sirva con coulis de frutas. The egg content keeps it scoopable straight from the freezer. Don't make this variant without eggs — without them it freezes solid.
 
 ---
 
@@ -258,19 +403,21 @@ Build in clear copas with alternating layers of mousse and:
 - Fruit compote (frutos rojos, mango, durazno)
 - Caramel sauce or chocolate ganache
 
-Adjust Step 8 to describe the layering order. Add the layer ingredients to the ingredient list. Tip: chill each layer 15 min before adding the next so they don't bleed.
+Adjust Step 8 prose to describe the layering order. Add the layer ingredients to the ingredient list. Tip: chill each layer 15 min before adding the next so they don't bleed.
 
 ---
 
 # Final checklist before submitting to Cookidoo
 
-- [ ] Every step starts with an imperative verb (Coloque, Bata, Transfiera, Incorpore, Vuelque, Reparta, Refrigere, Decore, Sirva)
-- [ ] No quantities anywhere in step text — all in the ingredient panel
-- [ ] Machine settings inline in bold using format `**X min/vel Y**` or `**X min/Varoma/vel Y**`
-- [ ] One machine setting per step (or zero)
-- [ ] Steps are 1-2 sentences max
+- [ ] Each step is broken into 🅰 / 🅱 / 🅲 — never a single block
+- [ ] 🅰 prose starts with an imperative verb (Coloque, Bata, Transfiera, Incorpore, Vuelque, Reparta, Refrigere, Decore, Sirva)
+- [ ] No quantities anywhere in 🅰 prose — all in the ingredient panel
+- [ ] Machine settings inline in 🅰 prose using bold (`**1 min/vel 3.5**`) AND also entered via 🅱 fan icon
+- [ ] 🅱 says SKIP when there's no Thermomix action — don't invent a dummy setting
+- [ ] 🅲 ingredient links match what's actually used in that step's prose
+- [ ] Each tip entered as a SEPARATE Tip in Cookidoo (tap "+" between each), never as one paragraph with dashes
 - [ ] Description is short and aspirational, not technique-explainy
-- [ ] Tips section absorbs all coaching that doesn't belong in steps
 - [ ] Names are in canonical form (Argentine Spanish: manteca, crema de leche, dulce de leche)
 - [ ] Cream whip defaults to **1 min / Vel 3.5 / OFF** with a tip telling the user to watch through the lid
-- [ ] All sub-100°C heat steps moved off-Thermomix (saucepan or microwave)
+- [ ] All sub-100°C heat steps moved off-Thermomix (saucepan or microwave) with 🅱 SKIP
+- [ ] Top-of-recipe entry order followed: Title → Description → Times → Portions → Difficulty → Devices → Useful Items → Ingredients → Steps → Tips → Save

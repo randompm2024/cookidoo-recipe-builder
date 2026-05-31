@@ -1,6 +1,95 @@
 # Cookidoo Recipe Conventions
 
+**Version: v0.2.0**
+
 This is the canonical reference for how Vorwerk writes recipes in Cookidoo. If you're authoring a recipe for the `cookidoo-recipe-builder` skill, every output should match these patterns.
+
+## The 3-action UI flow (critical)
+
+This is the single most important thing to get right. Every step in the skill's output must be broken into THREE separate UI actions the user performs in Cookidoo MyRecipes, in this exact order. Do NOT produce a single markdown block that the user pastes whole into the "Describe step" field — that breaks guided cooking entirely (see the next section for the failure mode).
+
+For each step, output this structure:
+
+🅰 **TYPE** plain prose into the "Describe step" text field. The prose:
+- Starts with an imperative verb (Coloque, Añada, Bata, Pique, Transfiera, etc.)
+- Is 1-2 sentences max
+- References ingredients by NAME ONLY — never with quantities
+- May include the bold setting inline using `**` markdown (e.g., "bata **1 min/vel 3.5**")
+- Does NOT contain "Vincular ingredientes:" or "Manual:" labels — those are display-only markers in our output, never to be typed
+
+🅱 **TAP the fan icon** (windmill-shaped, opens "Add setting" modal) → Manual tab:
+- Time: enter minutes and seconds in the number fields
+- Temperature dropdown: pick OFF or 100-220°C
+- Speed dropdown: pick 0.5-10 or slow-stir icon
+- Tap the green check to save
+- SKIP this action entirely if the step has no Thermomix action
+
+🅲 **TAP the scale icon** (dumbbell-shaped, opens "Ingredients" modal) → Linked tab:
+- Check the boxes for ingredients used in this step
+- Tap green check to save
+- SKIP if no ingredients from the panel are used
+
+Then tap the green check at the bottom of the step to confirm. Tap "+" to add the next step.
+
+### Example output for one step
+
+```
+### Step N
+
+🅰 **TYPE** this into "Describe step":
+> Coloque la mariposa, la crema y la vainilla en el vaso, bata **1 min/vel 3.5** hasta picos suaves. Transfiera a un bol y refrigere. Retire la mariposa, lave y seque el vaso.
+
+🅱 **TAP the fan icon** → Manual tab → Time: **1** min **0** sec / Temperature: **OFF** / Speed: **3.5** → green check
+
+🅲 **TAP the scale icon** → Linked tab → check **crema de leche** + **extracto de vainilla** → green check
+
+✅ Tap green check to confirm. Tap "+" to add the next step.
+```
+
+For steps with no Thermomix action, 🅱 says: "TAP the fan icon → SKIP (no Thermomix action)" or just "🅱 SKIP".
+For steps with no linked ingredients, 🅲 says: "TAP the scale icon → SKIP" or just "🅲 SKIP".
+
+### Top-of-recipe entry order
+
+Tell the user to enter fields in this order to minimize re-edits (works for any recipe):
+
+1. Title
+2. Description (the short aspirational one)
+3. Preparation time
+4. Total time
+5. Portions
+6. Difficulty
+7. Devices & Accessories (add Mariposa if needed via Edit)
+8. Useful Items
+9. Ingredients (each row separately, prep notes after "/")
+10. Preparation steps (each step is 3 actions as above)
+11. Tips (each tip a separate entry)
+12. Save
+
+---
+
+## What NOT to do (failure modes)
+
+The v0.1.0 output had each step as a single markdown block like this:
+
+```
+**Step 1.** Coloque la mariposa, la crema y la vainilla en el vaso, bata **1 min/vel 3.5** hasta picos suaves. Transfiera a un bol y refrigere.
+- *Vincular ingredientes:* crema de leche, extracto de vainilla
+- *Manual:* 1:00 / OFF / Vel 3.5
+```
+
+A real user pasted that entire block into one Cookidoo "Describe step" field. Here's everything that went wrong:
+
+- The asterisks rendered as bold inline (`**1 min/vel 3.5**` showed as bold text in the prose) but **no settings chip appeared in guided cooking** — chips come from the Manual dropdown only, which the user never opened
+- The "*Vincular ingredientes:*" and "*Manual:*" labels showed up as **literal text in the recipe** instead of triggering the actions
+- Ingredients weren't linked — the user never opened the scale icon, so the ingredient panel had no connection to step text
+- Quantities embedded in step text caused **duplication artifacts like "vainillavainilla"** when ingredient names overlapped with retyped nouns
+- Tips got pasted as one paragraph with `-` characters instead of individual tip entries, so Cookidoo rendered literal dashes instead of a bulleted list
+- Steps 1-4 packed too many actions (insert butterfly + add + add + whip + transfer + remove + rinse — should have been split or trimmed)
+
+The wall-of-text failure mode is the single biggest risk. The skill must produce action-oriented output (three discrete UI actions per step), never block-oriented output (one markdown chunk to paste).
+
+---
 
 ## Why these conventions exist
 
@@ -15,7 +104,7 @@ A wall-of-text custom recipe technically works in MyRecipes, but it breaks the g
 
 ---
 
-## The 8 patterns
+## The 9 patterns
 
 ### 1. Each step starts with an imperative verb
 
@@ -224,6 +313,8 @@ The pattern: `[quantity] [unit] de [name]` with an optional preparation note on 
 
 The prep note describes what state the ingredient should be in *before* the step that uses it. "Very cold" tells the cook to refrigerate the cream ahead of time. "Quartered" tells them to cut the tomatoes before placing them in the jug.
 
+**Quantities NEVER appear in step text.** They live ONLY in the ingredient panel and get linked to steps via the scale icon. Embedding quantities in step text creates duplication artifacts when the ingredient is also linked (e.g., "vainillavainilla" when the linked ingredient name collides with a retyped noun in the prose).
+
 **Do this:**
 
 ```
@@ -272,6 +363,8 @@ That's an essay. It explains technique (belongs in tips), gives chilling instruc
 
 Tips are where the coaching lives. Brand recommendations, substitutions, things to watch for, variations, why something might go wrong.
 
+**Each tip must be entered as a SEPARATE Tip entry in Cookidoo's Tips section, not as one paragraph with dashes.** The Tips section has a "+" button to add each tip individually. Cookidoo renders separately-entered tips as a bulleted list automatically. If you paste a single paragraph with `-` characters, Cookidoo renders those as plain text dashes, not as a bulleted list.
+
 **Do this:**
 
 ```
@@ -310,6 +403,20 @@ If a step would otherwise say "watch through the lid and stop at soft peaks beca
 The step becomes: `Coloque la crema en el vaso con la mariposa, bata **1 min/vel 3.5**.`
 
 The tip becomes: `Watch through the lid and stop at soft peaks. Over-whipped cream is grainy and won't fold cleanly.`
+
+---
+
+### 9. Output is action-oriented, not block-oriented
+
+Each step in the skill's output shows THREE distinct UI actions (Type / Fan / Scale) the user performs in Cookidoo. Never produce a markdown block users will paste whole.
+
+This is the structural rule that makes guided cooking work. See "The 3-action UI flow (critical)" at the top of this doc for the full structure. The short version:
+
+- 🅰 TYPE prose into "Describe step" (verb-led, 1-2 sentences, ingredients by name, settings inline in bold)
+- 🅱 TAP the fan icon → set Time/Temp/Speed in the Manual tab (or SKIP if no Thermomix action)
+- 🅲 TAP the scale icon → check linked ingredients (or SKIP if none)
+
+If you find yourself writing a step as a single block with sub-bullets like `- *Vincular ingredientes:*` or `- *Manual:*`, stop. That's the v0.1.0 failure mode. Rewrite as three actions.
 
 ---
 
